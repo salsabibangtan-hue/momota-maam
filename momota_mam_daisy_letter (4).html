@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little note for Momota Mam</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: hidden;
+    display: grid; place-items: center; padding: 28px 16px;
+    background: radial-gradient(circle at top, #28213a, #100f18 65%);
+    color: #fff; font-family: Georgia, 'Times New Roman', serif;
+  }
+  .garden { position: fixed; inset: 0; pointer-events: none; overflow: hidden; opacity: .9; }
+  .flower { position: absolute; font-size: clamp(24px, 5vw, 44px); animation: drift 7s ease-in-out infinite; }
+  .flower:nth-child(1){left:5%;top:8%}.flower:nth-child(2){right:8%;top:13%;animation-delay:1s}
+  .flower:nth-child(3){left:12%;bottom:13%;animation-delay:2s}.flower:nth-child(4){right:9%;bottom:9%;animation-delay:3s}
+  .flower:nth-child(5){left:45%;top:4%;animation-delay:1.5s}.flower:nth-child(6){right:30%;bottom:4%;animation-delay:2.5s}
+  .flower:nth-child(7){left:2%;top:48%;animation-delay:3.5s}.flower:nth-child(8){right:2%;top:55%;animation-delay:2s}
+  @keyframes drift { 0%,100%{transform:translateY(0) rotate(-8deg)} 50%{transform:translateY(-12px) rotate(8deg)} }
+  .wrap { width: min(100%, 440px); position: relative; text-align: center; }
+  .eyebrow { color:#d8c8ef; letter-spacing:3px; font: 11px Arial,sans-serif; text-transform:uppercase; }
+  h1 { font-size: clamp(27px, 7vw, 38px); font-weight: normal; margin: 12px 0 8px; }
+  .hint { color:#d7d0df; font: 14px Arial,sans-serif; line-height:1.6; }
+  button { cursor:pointer; font: inherit; }
+  .gift {
+    display:block; margin: 30px auto 0; width: 190px; height: 150px;
+    border:0; background:transparent; position:relative; transition:transform .25s;
+  }
+  .gift:hover { transform:translateY(-4px); }
+  .lid {
+    position:absolute; width:190px; height:43px; left:0; top:25px;
+    background:#80649e; border:2px solid #cdb8e4; border-radius:8px;
+    transition:transform .65s ease; transform-origin: left bottom; z-index:2;
+  }
+  .lid:after { content:""; position:absolute; left:83px; top:-18px; width:24px; height:59px; background:#e8d9f4; border-radius:5px; }
+  .box {
+    position:absolute; left:9px; top:66px; width:172px; height:78px;
+    background:#59436f; border:2px solid #cdb8e4; border-radius:0 0 10px 10px;
+  }
+  .box:after { content:""; position:absolute; left:70px; top:0; height:76px; width:26px; background:#b99bce; }
+  .gift.open .lid { transform:rotate(-28deg) translate(-10px,-28px); }
+  .gift.open { transform:translateY(5px); }
+  .letter {
+    display:none; margin:25px auto 0; padding:28px 23px; text-align:center;
+    border:1px solid #9276aa; border-radius:18px;
+    background:rgba(255,255,255,.08); box-shadow:0 12px 45px #0005;
+    animation: appear .8s ease both;
+  }
+  .letter.show { display:block; }
+  @keyframes appear { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+  .letter .daisies { font-size:26px; letter-spacing:5px; margin-bottom:16px; }
+  .love { font-size:25px; margin:0 0 15px; color:#f1e5ff; }
+  .message { font-size:18px; line-height:1.65; margin:0; }
+  .later { margin-top:20px; padding:10px 24px; border:1px solid #cdb8e4; color:#f4eafa; background:transparent; border-radius:30px; font:13px Arial,sans-serif; }
+  .later:hover { background:#ffffff18; }
+  .footer { margin-top:24px; color:#aaa0b5; font:11px Arial,sans-serif; }
+</style>
+</head>
+<body>
+<div class="garden" aria-hidden="true">
+  <span class="flower">🌼</span><span class="flower">🌼</span><span class="flower">🌼</span><span class="flower">🌼</span>
+  <span class="flower">🌼</span><span class="flower">🌼</span><span class="flower">🌼</span><span class="flower">🌼</span>
+</div>
+<main class="wrap">
+  <div class="eyebrow">A little something for you</div>
+  <h1>For Momota Mam</h1>
+  <p class="hint" id="hint">A small box, filled with a little love.<br>Tap the box to open it.</p>
+  <button class="gift" id="gift" aria-label="Open the gift box">
+    <span class="lid"></span><span class="box"></span>
+  </button>
+  <section class="letter" id="letter" aria-live="polite">
+    <div class="daisies">🌼 🌼 🌼 🌼 🌼</div>
+    <p class="love">I love you, Momota Mam 🖤</p>
+    <p class="message">You’ll forever be my favourite teacher, ma’am. No one could ever replace you. 🖤</p>
+    <div class="daisies" style="margin-top:18px">🌼 🌼 🌼 🌼 🌼</div>
+    <button class="later" id="later">Later</button>
+  </section>
+  <div class="footer">Made with appreciation 🖤</div>
+</main>
+<script>
+  const gift = document.getElementById('gift');
+  const letter = document.getElementById('letter');
+  const hint = document.getElementById('hint');
+  gift.addEventListener('click', () => {
+    gift.classList.add('open');
+    letter.classList.add('show');
+    hint.textContent = 'A little note, just for you.';
+    gift.setAttribute('aria-label', 'Gift opened');
+  });
+  document.getElementById('later').addEventListener('click', () => {
+    letter.classList.remove('show');
+    gift.classList.remove('open');
+    hint.textContent = 'Your little note will be here whenever you want to open it.';
+    gift.setAttribute('aria-label', 'Open the gift box');
+  });
+</script>
+</body>
+</html>
